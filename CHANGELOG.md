@@ -1,3 +1,8 @@
+# 0.12.4 — proposed 2026-12-05
+
+- Add real float/NaN range-validation exercise, manual matching evidence, authored progressive hints and valid/error controls. 97 cases / 13 rooms.
+- Refresh stale 72-case guides. No style/CI/runtime dependency changes. Prior proposals preserved; publication unverified. Original MIT code/prose, no upstream code copied.
+
 # v0.12.0 · Resource and identity labs
 
 - Add four independent six-case rooms: uploads, path traversal, disclosure, recovery/sessions. Total: 13 rooms, 96 cases.

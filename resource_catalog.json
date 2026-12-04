@@ -1202,5 +1202,68 @@
         }
       ]
     }
+  },
+  {
+    "id": "code-nonfinite",
+    "group": "code",
+    "level": "intermediate",
+    "title": {
+      "ar": "قيمة غير عددية تتجاوز المقارنة",
+      "en": "Non-finite amount validation"
+    },
+    "normal": {
+      "amount": "25"
+    },
+    "attack": {
+      "amount": "NaN"
+    },
+    "cause": {
+      "ar": "القيمة NaN لا تصبح أصغر من الصفر ولا أكبر من الحد؛ المقارنتان وحدهما غير كافيتين.",
+      "en": "NaN is neither below zero nor above the limit; range comparisons alone are insufficient."
+    },
+    "fix": {
+      "ar": "ارفض القيم غير المنتهية قبل المقارنة. التطبيق المالي الحقيقي يحتاج وحدات صحيحة أو Decimal وسياسة دقة وحدوداً واضحة.",
+      "en": "Reject non-finite values before range checks. Real finance also needs integer units or Decimal with explicit precision and bounds."
+    },
+    "lesson": {
+      "story": {
+        "ar": "تقبل خدمة Northstar مبلغ عرض سعر بين صفر و100 كنص. جرّب مبلغاً عادياً ثم قيمة خاصة يفهمها محلل الأعداد. المطلوب إثبات أن التحويل الناجح إلى float لا يعني مبلغاً صالحاً. لا توجد أموال أو دفعات حقيقية.",
+        "en": "Northstar accepts a quote amount from zero to 100 as text. Try a normal number, then a special value recognized by the numeric parser. Show why successful float conversion does not establish a valid amount. No funds or real payments exist."
+      },
+      "interpretation": {
+        "ar": "اقرأ accepted وfinite وparsed_amount. الضعيفة تقبل NaN بـ200؛ المصلحة ترفضها بـ422. المبلغ 25 يعمل في المصلحة. هذا سلوك float فعلي ضمن عرض سعر وهمي؛ لا يثبت خللاً في بوابة دفع.",
+        "en": "Inspect accepted, finite and parsed_amount. Vulnerable accepts NaN with 200; fixed rejects it with 422. A normal 25 remains accepted. Actual float behavior is used in a synthetic quote; this establishes no payment-gateway flaw."
+      },
+      "bad_code": "value=float(amount); accept(not(value<0 or value>100))",
+      "fixed_code": "value=float(amount); require(isfinite(value) and 0<=value<=100)",
+      "steps": [
+        {
+          "ar": "نفّذ 25 في المصلحة وقارنها بالحدين 0 و100.",
+          "en": "Send 25 to fixed, then test boundaries 0 and 100."
+        },
+        {
+          "ar": "غيّر amount إلى NaN وأرسل المدخل نفسه في النسختين؛ راقب finite.",
+          "en": "Set amount to NaN and send identical input to both variants; inspect finite."
+        },
+        {
+          "ar": "جرّب Infinity و-1 و101 ونصاً غير عددي. فسّر الفرق، ثم نزّل دليل الطلبات. مشاهدة المقارنة وحدها لا تمنح الإنجاز.",
+          "en": "Try Infinity, -1, 101 and nonnumeric text. Explain the differences and export evidence. Viewing comparison alone does not complete the exercise."
+        }
+      ],
+      "hints": [
+        {
+          "ar": "التحويل إلى عدد خطوة مستقلة عن التحقق من صلاحيته.",
+          "en": "Parsing and validating a number are separate steps."
+        },
+        {
+          "ar": "جرّب النص NaN بالحروف نفسها، ثم اقرأ finite.",
+          "en": "Try the exact text NaN, then inspect finite."
+        },
+        {
+          "ar": "اجمع قبول NaN في الضعيفة ورفض النص نفسه في المصلحة وطلب 25 المقبول بعد الإصلاح.",
+          "en": "Collect weak acceptance of NaN, matching fixed denial, and a valid fixed control with 25."
+        }
+      ]
+    }
   }
 ]
